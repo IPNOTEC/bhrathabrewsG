@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BH₹ATHA | Founder Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --b-orange: #ff6900;
+            --neon-green: #39FF14;
+            --electric-blue: #0070FF;
+            --white: #ffffff;
+            --black: #000000;
+            --rose-gold: #b76e79;
+            --bright-red: #D4A59A;
+            --stealth-grid: #0a0a0a;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bright-red);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff0000;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* Stealth Digital Grid Background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.03;
+            background-image: 
+                linear-gradient(90deg, transparent 99%, rgba(255, 51, 51, 0.1) 100%),
+                linear-gradient(transparent 99%, rgba(255, 51, 51, 0.1) 100%);
+            background-size: 60px 60px;
+            animation: gridPulse 15s infinite alternate;
+        }
+
+        @keyframes gridPulse {
+            0% { opacity: 0.01; }
+            50% { opacity: 0.03; }
+            100% { opacity: 0.02; }
+        }
+
+        /* Digital Grid Scan Lines */
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--bright-red), transparent);
+            z-index: -1;
+            opacity: 0.05;
+            animation: scan 10s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .brand-b { color: var(--bright-red); }
+        .brand-hatha { color: var(--white); }
+        .brand-rupee { color: var(--rose-gold); }
+        .brand-dot { color: var(--bright-red); }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .glass-card:hover {
+            border: 1px solid rgba(255, 51, 51, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 51, 51, 0.1);
+        }
+
+        /* Beer Bubbles Animation in Text */
+        .bubble-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .bubble-text::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -15px;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: bubbleFloat 3s infinite ease-in-out;
+        }
+
+        .bubble-text::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: -10px;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: bubbleFloat 4s infinite ease-in-out 0.5s;
+        }
+
+        @keyframes bubbleFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(0.8); 
+                opacity: 0.3; 
+            }
+            50% { 
+                transform: translateY(-20px) scale(1); 
+                opacity: 0.8; 
+            }
+        }
+
+        /* Multiple Bubbles for Larger Text */
+        .multi-bubble {
+            position: relative;
+        }
+
+        .multi-bubble span {
+            position: relative;
+            display: inline-block;
+        }
+
+        .multi-bubble span::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: bubbleRise 6s infinite linear;
+            animation-delay: calc(var(--i) * 0.5s);
+            opacity: 0;
+        }
+
+        @keyframes bubbleRise {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+                left: calc(var(--x) * 10px);
+            }
+            10% {
+                opacity: 0.8;
+                transform: translateY(-5px) scale(1);
+            }
+            90% {
+                opacity: 0.8;
+                transform: translateY(-50px) scale(0.8);
+            }
+            100% {
+                transform: translateY(-60px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--bright-red), transparent);
+            margin: 40px auto;
+            width: 80%;
+            max-width: 600px;
+            opacity: 0.5;
+        }
+
+        .founder-note {
+            border-left: 2px solid var(--bright-red);
+            padding-left: 24px;
+            margin: 40px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .founder-note::before {
+            content: '⚡';
+            position: absolute;
+            left: -15px;
+            top: -10px;
+            color: var(--bright-red);
+            font-size: 24px;
+        }
+
+        .highlight-text {
+            color: var(--rose-gold);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .attention-text {
+            color: var(--bright-red);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.3);
+            animation: pulseAttention 2s infinite alternate;
+        }
+
+        @keyframes pulseAttention {
+            0% { text-shadow: 0 0 5px rgba(255, 51, 51, 0.3); }
+            100% { text-shadow: 0 0 15px rgba(255, 51, 51, 0.6); }
+        }
+
+        .muted-text {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .section-number {
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 51, 51, 0.1);
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            z-index: -1;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* Stealth Indicator */
+        .stealth-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: rgba(255, 51, 51, 0.5);
+            text-transform: uppercase;
+            z-index: 100;
+            animation: stealthPulse 5s infinite;
+        }
+
+        @keyframes stealthPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Stealth Code Lines Animation */
+        .code-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.02;
+        }
+
+        .code-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+            animation: codeScan 20s linear infinite;
+            animation-delay: calc(var(--delay) * 1s);
+        }
+
+        @keyframes codeScan {
+            0% {
+                left: -100%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.05;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 15px;
+            }
+            
+            .section-number {
+                font-size: 3rem;
+                top: 30px;
+                right: 30px;
+            }
+        }
+
+        /* Fade-in animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Critical Attention Box */
+        .attention-box {
+            border: 1px solid var(--bright-red);
+            background: rgba(255, 51, 51, 0.05);
+            padding: 20px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attention-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--bright-red);
+            animation: scanLine 3s infinite linear;
+        }
+
+        @keyframes scanLine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .continue-text {
+            color: var(--rose-gold);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 60px;
+            display: inline-block;
+        }
+
+        .chapter-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .content-block {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .large-quote {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .principle-card {
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .principle-card:hover {
+            border-color: var(--bright-red);
+            transform: translateY(-10px);
+        }
+
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px;
+            margin: 40px 0;
+        }
+
+        .comparison-cell {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .comparison-header {
+            font-weight: 700;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 51, 51, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Stealth Grid Background -->
+    <div class="grid-background"></div>
+    <div class="scan-line"></div>
+    
+    <!-- Stealth Code Lines -->
+    <div class="code-lines">
+        <div class="code-line" style="top: 10%; width: 30%; --delay: 0;"></div>
+        <div class="code-line" style="top: 30%; width: 50%; --delay: 5;"></div>
+        <div class="code-line" style="top: 50%; width: 40%; --delay: 10;"></div>
+        <div class="code-line" style="top: 70%; width: 60%; --delay: 15;"></div>
+    </div>
+
+    <!-- Stealth Indicator -->
+    <div class="stealth-indicator">STEALTH MODE ACTIVE</div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 p-6 flex justify-between items-center z-50 bg-black/90 backdrop-blur-sm border-b border-white/5">
+        <div class="nav-brand">
+            <span class="brand-b">B</span><span class="brand-hatha">H</span><span class="brand-rupee multi-bubble">₹<span style="--i:0; --x:1;"></span></span><span class="brand-hatha">ATHA</span><span class="brand-dot">.</span>
+        </div>
+        <div class="text-[10px] tracking-[0.5em] uppercase text-gray-500">RESTRAINT</div>
+    </nav>
+
+    <!-- Section 01/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">01/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h1 class="chapter-title multi-bubble">
+                    B H ₹ A T H A B R E W S .
+                    <span style="--i:1; --x:8;"></span>
+                    <span style="--i:2; --x:15;"></span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 attention-text">FOUNDER STORY</h2>
+                <h3 class="text-xl md:text-2xl mb-8">Why BHRATHA Can Never Be Franchised Blindly</h3>
+                <p class="text-lg mb-6">
+                    This is not marketing copy — it is a belief system that investors, partners, and even excise officers will understand and respect.
+                </p>
+                <div class="continue-text bubble-text">Scroll to Continue</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 02/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">02/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <p class="large-quote">
+                    I did not start BHRATHA to open a brewery.<br>
+                    I started it to protect something that is slowly disappearing — <span class="attention-text">restraint</span>.
+                </p>
+                <p class="text-lg mb-6">
+                    In a world where brands scale by noise, discounts, and replication, BHRATHA was born from a question:
+                </p>
+                <p class="text-xl attention-text mb-8">
+                    What if growth was allowed only where culture could breathe?
+                </p>
+                <p class="text-lg">
+                    This is the foundation upon which every BHRATHA space is built. Not for volume, but for value. Not for speed, but for substance.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 03/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">03/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 attention-text">The Name "BHRATHA"<br>Is Not a Brand. It Is a Responsibility.</h2>
+                <p class="text-lg mb-6">
+                    "Bhratha" means brother — not in a commercial sense, but in the ancient Indian sense of shared duty.
+                </p>
+                <p class="text-lg mb-8">
+                    This is a bond of accountability, not transaction. A commitment to something greater than profit margins.
+                </p>
+                <div class="attention-box">
+                    <p class="text-lg">
+                        A BHRATHA space is not just a place where beer is brewed.<br>
+                        It is a place where:
+                    </p>
+                    <ul class="mt-4 space-y-2">
+                        <li class="flex items-start"><span class="text-rose-gold mr-2">•</span> land is respected</li>
+                        <li class="flex items-start"><span class="text-rose-gold mr-2">•</span> water is accounted for</li>
+                        <li class="flex items-start"><span class="text-rose-gold mr-2">•</span> people know why the beer exists, not just how much it sells</li>
+                    </ul>
+                    <p class="mt-6 attention-text font-bold">This cannot be franchised the way fast food is franchised.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 04/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">04/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 attention-text">Why Blind Franchising Breaks BHRATHA</h2>
+                <p class="text-lg mb-6">Most franchises ask only three questions:</p>
+                <div class="principles-grid">
+                    <div class="principle-card">
+                        <div class="text-rose-gold text-2xl mb-4">01</div>
+                        <h3 class="text-xl font-bold mb-3">How much capital do you have?</h3>
+                        <p class="muted-text">The question of quantity over quality</p>
+                    </div>
+                    <div class="principle-card">
+                        <div class="text-rose-gold text-2xl mb-4">02</div>
+                        <h3 class="text-xl font-bold mb-3">How fast can you open?</h3>
+                        <p class="muted-text">Speed as the primary metric of success</p>
+                    </div>
+                    <div class="principle-card">
+                        <div class="text-rose-gold text-2xl mb-4">03</div>
+                        <h3 class="text-xl font-bold mb-3">How much royalty will you pay?</h3>
+                        <p class="muted-text">Extraction as the business model</p>
+                    </div>
+                </div>
+                <p class="text-lg mt-8">
+                    These questions create replicas, not reverence. They build chains, not culture.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 05/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">05/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 attention-text">BHRATHA Asks Different Questions</h2>
+                <p class="text-lg mb-6 italic">The interrogation of character over capital</p>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <span class="text-rose-gold text-2xl mr-4">•</span>
+                        <div>
+                            <p class="text-lg font-bold">Do you understand the land you are building on?</p>
+                            <p class="muted-text">Its history, its water, its soul — not just its footfall</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-rose-gold text-2xl mr-4">•</span>
+                        <div>
+                            <p class="text-lg font-bold">Can you operate without chasing peak volume every weekend?</p>
+                            <p class="muted-text">Finding value in quiet Tuesday afternoons, not just Saturday nights</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-rose-gold text-2xl mr-4">•</span>
+                        <div>
+                            <p class="text-lg font-bold">Will you shut the doors if restraint is being violated?</p>
+                            <p class="muted-text">Choosing integrity over income when values are compromised</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="attention-box mt-8">
+                    <p class="attention-text text-center">
+                        If the answer is no, the name BHRATHA is not licensed.<br>
+                        This is not rejection. This is protection — of the name, the idea, and the responsibility it carries.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 06/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">06/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 attention-text">BHRATHA Grows Like Temples, Not Like Chains</h2>
+                <p class="text-lg mb-6">
+                    In India, temples were never cloned. Each was built where:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-center p-6">
+                        <div class="text-rose-gold text-3xl mb-4">𓃠</div>
+                        <p class="font-bold">Geography allowed stillness</p>
+                        <p class="text-sm muted-text">The land chose the temple, not the other way around</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="text-rose-gold text-3xl mb-4">𓃡</div>
+                        <p class="font-bold">Culture allowed patience</p>
+                        <p class="text-sm muted-text">Built over generations, not financial quarters</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="text-rose-gold text-3xl mb-4">𓃢</div>
+                        <p class="font-bold">Community allowed continuity</p>
+                        <p class="text-sm muted-text">Sustained by belief, not by marketing budgets</p>
+                    </div>
+                </div>
+                <p class="text-lg mb-6">
+                    BHRATHA follows the same rule. A BHRATHA brewery:
+                </p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-start"><span class="text-rose-gold mr-2">•</span> adapts to its region</li>
+                    <li class="flex items-start"><span class="text-rose-gold mr-2">•</span> brews in small, intentional batches</li>
+                    <li class="flex items-start"><span class="text-rose-gold mr-2">•</span> carries local stories in its recipes</li>
+                    <li class="flex items-start"><span class="text-rose-gold mr-2">•</span> accepts slower returns in exchange for longer life</li>
+                </ul>
+                <p class="text-xl attention-text font-bold">
+                    This is why there will never be 100 BHRATHA outlets.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 07/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">07/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-6 attention-text">The Founder's Rule</h2>
+                <p class="text-lg mb-8 italic">Simple and non-negotiable</p>
+                <p class="text-2xl attention-text mb-8 text-center">
+                    BHRATHA can only be partnered with, never franchised.
+                </p>
+                <p class="text-lg mb-6">Every location requires:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="p-6 border border-white/10">
+                        <p class="font-bold text-rose-gold mb-2">founder-level alignment</p>
+                        <p class="text-sm muted-text">Not just financial agreement, but philosophical resonance</p>
+                    </div>
+                    <div class="p-6 border border-white/10">
+                        <p class="font-bold text-rose-gold mb-2">shared decision-making</p>
+                        <p class="text-sm muted-text">Collective wisdom, not centralized control</p>
+                    </div>
+                    <div class="p-6 border border-white/10">
+                        <p class="font-bold text-rose-gold mb-2">long-term capital</p>
+                        <p class="text-sm muted-text">Patient money, not flip capital</p>
+                    </div>
+                    <div class="p-6 border border-white/10">
+                        <p class="font-bold text-rose-gold mb-2">cultural due diligence</p>
+                        <p class="text-sm muted-text">Not just financial diligence, but soul diligence</p>
+                    </div>
+                </div>
+                <div class="attention-box">
+                    <p class="attention-text text-center font-bold">
+                        If the founder would not sit there quietly on a weekday afternoon,<br>
+                        the place does not deserve the name BHRATHA.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 08/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">08/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 attention-text">To Investors</h2>
+                <p class="text-lg mb-8">
+                    BHRATHA is not designed for explosive rollout. It is designed for inevitable relevance.
+                </p>
+                <div class="comparison-table">
+                    <div class="comparison-cell comparison-header">Traditional Model</div>
+                    <div class="comparison-cell comparison-header">BHRATHA Model</div>
+                    <div class="comparison-cell">
+                        <p class="font-bold mb-2">Return in how fast it spreads</p>
+                        <p class="text-sm muted-text">Replication as strategy</p>
+                    </div>
+                    <div class="comparison-cell">
+                        <p class="font-bold mb-2">Return in how difficult it becomes to replicate</p>
+                        <p class="text-sm muted-text">Authenticity as strategy</p>
+                    </div>
+                    <div class="comparison-cell">
+                        <p class="font-bold mb-2">Quantity metrics</p>
+                        <p class="text-sm muted-text">Footfall, turnover, expansion rate</p>
+                    </div>
+                    <div class="comparison-cell">
+                        <p class="font-bold mb-2">Quality metrics</p>
+                        <p class="text-sm muted-text">Cultural impact, community depth, legacy value</p>
+                    </div>
+                </div>
+                <p class="text-xl attention-text text-center mt-8 font-bold">
+                    Scarcity is not a limitation here.<br>
+                    It is the business model.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 09/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">09/10</div>
+            <div class="glass-card p-8 md:p-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-8 attention-text">Closing Line (Very Important)</h2>
+                <p class="large-quote text-center">
+                    <span class="attention-text">Anyone can brew beer.<br>
+                    Very few can brew restraint.</span>
+                </p>
+                <p class="text-xl text-center mb-8">
+                    That is why BHRATHA will never be franchised blindly.
+                </p>
+                <p class="text-lg text-center">
+                    This is not a limitation, but a declaration. Not a constraint, but a commitment. BHRATHA chooses depth over width, substance over scale, and legacy over liquidity.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10/10 -->
+    <section class="section">
+        <div class="content-block fade-in">
+            <div class="section-number">10/10</div>
+            <div class="glass-card p-8 md:p-12 text-center">
+                <h1 class="chapter-title multi-bubble mb-8">
+                    B H ₹ A T H A .
+                    <span style="--i:1; --x:8;"></span>
+                    <span style="--i:2; --x:15;"></span>
+                </h1>
+                <h2 class="text-xl md:text-2xl mb-6">A Brotherhood, Not a Business<br>Built on Restraint, Protected by Standards</h2>
+                
+                <div class="principles-grid mb-12">
+                    <div class="principle-card">
+                        <div class="text-rose-gold text-3xl mb-4">01</div>
+                        <h3 class="text-xl font-bold mb-3">Culture First</h3>
+                        <p class="muted-text">Geography chooses us</p>
+                    </div>
+                    <div class="principle-card">
+                        <div class="text-rose-gold text-3xl mb-4">02</div>
+                        <h3 class="text-xl font-bold mb-3">Restraint as Power</h3>
+                        <p class="muted-text">Silence over noise</p>
+                    </div>
+                    <div class="principle-card">
+                        <div class="text-rose-gold text-3xl mb-4">03</div>
+                        <h3 class="text-xl font-bold mb-3">Brotherhood by Design</h3>
+                        <p class="muted-text">Partners, not franchises</p>
+                    </div>
+                </div>
+                
+                <p class="text-lg mb-8">
+                    For partnership inquiries that respect these principles,<br>
+                    and understand that restraint is the highest form of power.
+                </p>
+                
+                <div class="flex flex-col md:flex-row gap-4 justify-center mt-8">
+                    <a href="#" class="px-8 py-4 border border-rose-gold text-rose-gold hover:bg-rose-gold hover:text-black transition-colors">
+                        Restart Presentation
+                    </a>
+                    <a href="#" class="px-8 py-4 bg-bright-red text-white hover:opacity-90 transition-opacity">
+                        Request Partnership
+                    </a>
+                </div>
+                
+                <div class="mt-12 pt-8 border-t border-white/10">
+                    <p class="text-gray-600 text-sm">
+                        © 2026 BH₹ATHA. All rights reserved.<br>
+                        Brotherhood by design. Restraint by choice.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Initialize bubble animations for text
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add multiple bubbles to all multi-bubble elements
+            const multiBubbleElements = document.querySelectorAll('.multi-bubble');
+            multiBubbleElements.forEach(element => {
+                const text = element.textContent;
+                element.innerHTML = '';
+                
+                for (let i = 0; i < text.length; i++) {
+                    const span = document.createElement('span');
+                    span.textContent = text[i];
+                    span.style.setProperty('--i', i % 6);
+                    span.style.setProperty('--x', Math.floor(Math.random() * 3));
+                    element.appendChild(span);
+                }
+            });
+
+            // Initialize stealth grid lines
+            const codeLinesContainer = document.querySelector('.code-lines');
+            for (let i = 0; i < 8; i++) {
+                const line = document.createElement('div');
+                line.className = 'code-line';
+                line.style.top = `${Math.random() * 100}%`;
+                line.style.width = `${20 + Math.random() * 60}%`;
+                line.style.setProperty('--delay', Math.random() * 20);
+                codeLinesContainer.appendChild(line);
+            }
+
+            // Fade in elements on scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = () => {
+                fadeElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const isVisible = (rect.top <= window.innerHeight * 0.8 && rect.bottom >= 0);
+                    
+                    if (isVisible) {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Set initial state
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            // Check on load and scroll
+            fadeInOnScroll();
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Add random bubble animations to white text
+            const whiteTextElements = document.querySelectorAll('p, h1, h2, h3, h4, span');
+            whiteTextElements.forEach(el => {
+                if (window.getComputedStyle(el).color.includes('255, 255, 255')) {
+                    if (Math.random() > 0.7) { // 30% chance to get bubble effect
+                        el.classList.add('bubble-text');
+                    }
+                }
+            });
+
+            // Stealth mode indicator animation
+            const stealthIndicator = document.querySelector('.stealth-indicator');
+            let stealthStates = ['STEALTH MODE ACTIVE', 'RESTRAINT MODE', 'SILENT DEVELOPMENT', 'PRIVATE INCUBATION'];
+            let stealthIndex = 0;
+            
+            setInterval(() => {
+                stealthIndex = (stealthIndex + 1) % stealthStates.length;
+                stealthIndicator.textContent = stealthStates[stealthIndex];
+                stealthIndicator.style.color = `rgba(255, 51, 51, ${0.3 + Math.random() * 0.4})`;
+            }, 5000);
+
+            // Keyboard shortcut: 'S' toggles stealth mode visual
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 's' || e.key === 'S') {
+                    document.body.classList.toggle('stealth-enhanced');
+                    const grid = document.querySelector('.grid-background');
+                    if (document.body.classList.contains('stealth-enhanced')) {
+                        grid.style.opacity = '0.1';
+                        grid.style.animationDuration = '5s';
+                    } else {
+                        grid.style.opacity = '0.03';
+                        grid.style.animationDuration = '15s';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
